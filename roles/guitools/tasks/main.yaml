@@ -7,4 +7,5 @@
       - zoom
       - audacity
       - wireshark-app
+      - drawio
     state: present
