@@ -1,10 +1,11 @@
 ---
-- name: configure sudoers
+- name: enable Touch ID for sudo
   copy:
-    dest: /etc/sudoers.d/01-admin
-    mode: 0644
+    dest: /etc/pam.d/sudo_local
+    mode: 0444
     owner: root
     group: wheel
     content: |
-        %admin  ALL=(ALL)   NOPASSWD: ALL
+      # managed by ansible
+      auth       sufficient     pam_tid.so
   become: yes
