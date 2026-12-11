@@ -6,4 +6,11 @@
       - rbenv-bundler
     state: present
 
-# rbenv init
+# Login shells get the rbenv shell function and shims. The shims are re-forced ahead of
+# Homebrew's ruby by the shell role's custom/rbenv.zsh, since brew.zsh reorders PATH.
+- name: rbenv init in zprofile
+  lineinfile:
+    path: ~/.zprofile
+    regexp: 'rbenv init'
+    line: 'eval "$(rbenv init - --no-rehash zsh)"'
+    create: true
