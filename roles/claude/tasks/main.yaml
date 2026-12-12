@@ -4,6 +4,18 @@
     name: claude-code
     state: present
 
+- name: ensure claude config dir
+  file:
+    path: "{{ claude_config_dir }}"
+    state: directory
+    mode: "0700"
+
+- name: install statusline script
+  copy:
+    src: statusline-command.sh
+    dest: "{{ claude_config_dir }}/statusline-command.sh"
+    mode: "0755"
+
 - name: configure settings
   vars:
     _current: "{{ lookup('file', claude_settings_path) | from_json }}"

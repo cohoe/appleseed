@@ -1,12 +1,16 @@
 ---
-claude_settings_path: ~/.claude/settings.json
-claude_settings_local_path: ~/.claude/settings.local.json
+claude_config_dir: ~/.claude
+claude_settings_path: "{{ claude_config_dir }}/settings.json"
+claude_settings_local_path: "{{ claude_config_dir }}/settings.local.json"
 
 claude_settings:
   autoUpdatesChannel: stable
   effortLevel: medium
   permissions:
     defaultMode: auto
+  statusLine:
+    type: command
+    command: "bash {{ claude_config_dir }}/statusline-command.sh"
 
 claude_settings_local: {}
 
